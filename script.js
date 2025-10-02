@@ -100,3 +100,50 @@ db.products.insertMany(
             }
         }
     );
+
+
+    //Mostrar los productos de la categoría "Mangas"
+
+    db.products.find({category:"Mangas"});
+
+    //Mostrar los productos que tienen un precio mayor a 50000
+    db.products.find(
+        {
+            price:{
+                $gt:50000
+            }
+        }
+    );
+   //Mostrar los productos que no son de la categoría "Figuras"
+   db.products.find(
+    {
+        category:{
+            $gt: "Figuras"
+        }
+    }
+);
+   //Mostrar el sku, name y tags de los productos que tienen calificación mayor a 4.5.
+   db.products.find(
+    {
+        rating:{
+            $gt:4.5
+        }
+    }
+);
+
+//Mostrar sku, name, y price de los productos con stock menor a 5.
+
+db.products.find(
+    {
+        stock:{
+            $lt:5
+        }
+    }
+);
+
+
+//Eliminar el tag "descuento" del producto con sku: A025.
+
+db.products.deleteOne( 
+    {sku:"A025"},
+    { tags: "descuento" } );
