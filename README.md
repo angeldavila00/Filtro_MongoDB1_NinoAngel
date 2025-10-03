@@ -1,24 +1,69 @@
-### Filtro MongoDB1
+#  Tienda Temática de Anime — Documentación
 
-* se crea una base de datos con nombre anime_store y la coleccion products 
+Este documento describe los pasos para la creación, carga y gestión de una base de datos MongoDB llamada **`anime_store`**, con una colección de productos denominada **`products`**.  
 
-## se agregan los datos adjuntos en archivo data_products_anime.json
+---
 
-se realizan las siguientes actualizaciones
+##  Estructura del Proyecto
 
-- Producto con sku: A034, actualizar stock a 15.
-- Producto con sku: A018, cambiar el country del provider a "Colombia".
-- Producto con sku: A059, agregar un nuevo tag: "oferta".
-- Producto con sku: A012, agregar dos nuevos tags: "nuevo", "popular".
-- Producto con sku: A025, agregar los tags "descuento", "outlet".
-- Producto llamado "Camiseta Goku Ultra Instinct", cambiar el price a 45000.
+- **Base de datos**: `anime_store`  
+- **Colección**: `products`  
+- **Fuente inicial de datos**: `data_products_anime`  
 
-## se pueden realizar las siguientes consultas:
+---
 
+## Instrucciones Paso a Paso
 
+```js
+use anime_store;
 
-- Mostrar los productos de la categoría "Mangas"
-- Mostrar los productos que tienen un precio mayor a 50000
-- Mostrar los productos que no son de la categoría "Figuras"
-- Mostrar el sku, name y tags de los productos que tienen calificación mayor a 4.5.
-- Mostrar sku, name, y price de los productos con stock menor a 5.
+db.products.insertMany(
+    {
+        "sku": "A101",
+        "name": "Figura Naruto Uzumaki",
+        "category": "Figuras",
+        "price": 120000,
+        "stock": 10,
+        "anime": "Naruto",
+        "rating": 4.8,
+        "tags": ["coleccionable", "resina", "edición especial"],
+        "provider": {
+            "name": "OtakuDistribuciones",
+            "country": "Japón"
+        }
+    });
+
+// Agregar a todos los productos las siguientes propiedades:
+/**
+available: true
+origin: "Importado" */
+
+db.products.insertOne(
+    {},
+    {
+        $set: {
+            "available": true,
+            "origin": "Importado"
+        }
+    }
+);
+
+//Actualizar un dato
+//Producto con sku: A034, actualizar stock a 15.
+db.products.updateOne(
+    { sku: "A034" },
+    {
+        $set: {
+            stock: 15
+        }
+    }
+);
+//ETC...
+//En el documento .JS encontraras todos los comandos
+```
+
+---
+
+## Conclusión
+
+Este flujo garantiza la correcta creación, gestión y administración de la **Tienda Temática de Anime** en MongoDB.  
