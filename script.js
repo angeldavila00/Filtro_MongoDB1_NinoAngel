@@ -138,16 +138,22 @@ db.products.find(
 db.products.find(
     {
         category: {
-            $gt: "Figuras"
+            $ne: "Figuras"
         }
     }
 );
+
 //Mostrar el sku, name y tags de los productos que tienen calificación mayor a 4.5.
 db.products.find(
     {
         rating: {
             $gt: 4.5
         }
+    },
+    {
+        sku: 1,
+        name: 1,
+        tags: 1
     }
 );
 
@@ -158,6 +164,10 @@ db.products.find(
         stock: {
             $lt: 5
         }
+    },{
+        sku: 1,
+        name: 1,
+        tags: 1
     }
 );
 
